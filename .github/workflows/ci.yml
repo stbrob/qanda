@@ -1,0 +1,31 @@
+name: CI
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions: { contents: read }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 26 }
+      - run: npm test
+  docker:
+    runs-on: ubuntu-latest
+    env:
+      DOMAIN: localhost
+      CREATOR_KEYS: ci:ci-only-key-long-enough-to-pass
+    steps:
+      - uses: actions/checkout@v7
+      - name: Start the app and Caddy
+        run: docker compose up -d --build
+      - name: Check the whole path through HTTPS
+        run: scripts/smoke.sh https://localhost "${CREATOR_KEYS#ci:}"
+      - name: Check the proxy-only setup
+        run: |
+          docker compose down
+          docker compose -f compose.proxy.yml up -d
+          curl -fsS --retry 20 --retry-delay 1 --retry-all-errors http://127.0.0.1:8080/health
+      - if: failure()
+        run: docker compose logs; docker compose -f compose.proxy.yml logs

@@ -1,0 +1,7 @@
+# Caddy gets and renews the HTTPS certificate by itself. It keeps no access log unless asked to,
+# which matters here: a log would keep visitors' IP addresses after their session is deleted.
+{$DOMAIN} {
+	reverse_proxy app:8080 {
+		header_up X-Real-Port {remote_port}
+	}
+}

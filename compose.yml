@@ -1,0 +1,41 @@
+# qanda with automatic HTTPS. Needs a domain name pointing at this machine, and ports 80 and 443 open.
+# Setup: docs/deploy.md. Already have a reverse proxy? Use compose.proxy.yml instead.
+services:
+  app:
+    image: qanda:local
+    build: .
+    environment:
+      PUBLIC_URL: https://${DOMAIN:?Set DOMAIN in .env}
+      CREATOR_KEYS: ${CREATOR_KEYS:?Set CREATOR_KEYS in .env}
+      RETENTION_HOURS: ${RETENTION_HOURS:-72}
+      MAX_PEOPLE: ${MAX_PEOPLE:-2500}
+      ADDIN_ID: ${ADDIN_ID:-}
+      ADDIN_NAME: ${ADDIN_NAME:-}
+      # The app has no published port, so only Caddy, on Docker's private network, can reach it.
+      TRUSTED_PROXIES: 10.0.0.0/8,172.16.0.0/12,192.168.0.0/16
+    volumes: ["data:/data"]
+    read_only: true
+    tmpfs: ["/tmp:size=16m"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    ulimits: { nofile: 16384 } # one connection per phone
+    mem_limit: 768m
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2-alpine
+    environment:
+      DOMAIN: ${DOMAIN}
+    ports: ["80:80", "443:443", "443:443/udp"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    ulimits: { nofile: 32768 } # two connections per phone
+    depends_on: [app]
+    restart: unless-stopped
+
+volumes:
+  data: # sessions. Leave this out of backups, or copies will outlive the automatic deletion.
+  caddy_data:
+  caddy_config:

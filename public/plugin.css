@@ -1,0 +1,44 @@
+body.show{overflow:hidden}
+.edit{padding:20px 24px;display:flex;flex-direction:column;gap:16px;max-width:1100px}.edit input:not([type=checkbox]),.edit textarea{min-height:44px;font-size:17px;border-width:1px;border-radius:8px}
+.edit button{min-height:44px;font-size:17px}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.field{display:flex;flex-direction:column;gap:4px}.check{display:flex;gap:12px;align-items:center;min-height:44px}.check input{width:22px;min-height:22px;height:22px;accent-color:var(--blue)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:28px}.qr{display:block;width:100%;height:auto}
+.sess{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.sess>div{flex:1 1 220px}
+.sess button{min-height:40px;padding:4px 12px;font-size:15px}
+/* The slide view is 75em wide and 42.2em high. fit() in plugin.js sets the font size by measuring, because
+   PowerPoint can zoom the page in a slide show and vw/vh units then come out too big. */
+.slide{position:fixed;top:0;left:0;width:100%;height:100%;padding:3em 4em;display:flex;flex-direction:column;background:#fff;overflow:hidden}
+#back{position:fixed;right:12px;bottom:12px;font-size:16px;min-height:44px}
+.slide h1{font-size:3em;text-wrap:balance}.slide .fill{flex:1 0 auto;padding-top:1em;display:flex;flex-direction:column;justify-content:center;gap:1.5em}.slide .foot2{font-size:1.5em;color:var(--grey)}
+.slide .ask-big{font-size:4.8em;line-height:1.08}.slide .ask-long{font-size:3.5em;line-height:1.1}
+.slide .join{flex:1;display:flex;align-items:center}.slide .say{flex:1}.slide .join .qr{width:29em;flex:none;margin-right:-2em}.slide .arrow{width:11em;flex:none;margin:-9em -1em 0 0}.slide .join h1{font-size:3.3em}.slide .url{font-size:1.7em;margin:.8em 0 1.4em}
+.slide .big{font-size:6em;line-height:1;font-weight:600}.slide .of{font-size:2.1em;color:var(--grey)}
+.slide .goal{height:1.5em;background:var(--line);border-radius:.25em;overflow:hidden;margin-top:1.5em}.slide .goal i{display:block;height:100%;background:var(--yellow);transition:width .4s}
+.slide .res{display:grid;grid-template-columns:3.5em minmax(0,16em) minmax(0,1fr) 11em;gap:1.25em;align-items:center}
+.slide .res b,.slide .choice b{width:1.75em;height:1.75em;font-size:2em;border-radius:.25em;background:var(--ink);color:#fff;font-weight:600;display:grid;place-items:center;flex:none}
+.slide .res span{font-size:2em;font-weight:500;line-height:1.15}.slide .res .n{font-weight:600;white-space:nowrap}.slide .res .n small{font-size:.8em;font-weight:400;color:var(--grey)}
+.slide .t{border-left:.125em solid var(--ink)}.slide .t i{display:block;height:3.9em;background:var(--blue);transition:width .4s}.slide .t i.top{background:var(--yellow)}
+.slide .vote{flex:1 0 auto;display:grid;grid-template-columns:minmax(0,1fr) 24em;gap:3em;align-items:center}.slide .choice{display:flex;gap:1.4em;align-items:center;margin:1.25em 0}.slide .choice b{background:var(--blue)}.slide .choice span{font-size:2.25em;font-weight:500;line-height:1.15}
+.slide .words{flex:1;min-height:0;display:grid;grid-template-columns:37em minmax(0,1fr);gap:2.5em;align-items:center}.slide .cloud{position:relative;height:23em}.slide .cloud span{transition:left .5s ease,top .5s ease,font-size .5s ease;position:absolute;line-height:1;font-weight:600;white-space:nowrap}
+.slide .rank{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3em;gap:.9em;align-items:center;margin:1.1em 0}.slide .rank span{font-size:1.6em;font-weight:500;line-height:1.1}.slide .rank .t i{height:2.5em}
+.slide .wait{align-items:center;text-align:center}.slide .koala{width:24em;height:auto}
+/* Subtle entrances. Each ends at the element's own style, so a stopped animation still leaves the right picture. */
+@keyframes fade{from{opacity:0}}@keyframes grow{from{transform:scaleX(0)}}@keyframes pop{from{opacity:0;transform:scale(.85)}}
+.fresh>*{animation:fade .5s ease-out}.fresh .t i{transform-origin:left;animation:grow .7s cubic-bezier(.2,.7,.2,1) backwards}
+.fresh .res:nth-child(2) .t i,.fresh .rank:nth-child(2) .t i{animation-delay:.07s}.fresh .res:nth-child(3) .t i,.fresh .rank:nth-child(3) .t i{animation-delay:.14s}
+.fresh .res:nth-child(4) .t i,.fresh .rank:nth-child(4) .t i{animation-delay:.21s}.fresh .rank:nth-child(5) .t i{animation-delay:.28s}
+.slide .cloud .new{animation:pop .5s ease-out}
+.slide .rate{grid-template-columns:11.5em minmax(0,13em) minmax(0,1fr) 11em}.slide .five{display:flex;gap:.2em}.slide .five .star{width:2.1em;height:2.1em}
+.slide .scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1em;text-align:center}.slide .scale .star{width:6.4em;height:6.4em;display:block;margin:0 auto .6em}.slide .scale p{font-size:1.5em;font-weight:500;line-height:1.15}
+.slide .items{margin:2.5em 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4em 2em}.slide .items li{font-size:1.75em;font-weight:500;line-height:1.15}
+.slide .tight{gap:.75em;padding-top:.75em}.slide .tight .t i{height:2.3em}.slide .tight b{font-size:1.4em}.slide .tight span{font-size:1.6em}
+.slide .mood{align-items:center;text-align:center;gap:.6em}.slide .face{font-size:11.5em;line-height:1.1}.slide .say2{font-size:2.6em;font-weight:600}
+.slide .meter{position:relative;width:44em;height:1.8em;background:var(--line)}.slide .meter i{display:block;height:100%;background:var(--blue);transition:width .5s,background .5s}.slide .meter i.top{background:var(--yellow)}.slide .meter u{position:absolute;top:-.5em;bottom:-.5em;width:.25em;margin-left:-.12em;background:var(--ink)}
+.slide .votes{width:22em;display:flex;justify-content:space-between;align-items:center;font-size:2em}.slide .votes strong{display:inline-block;margin-left:.3em;font-weight:600}
+.slide .ring{position:absolute;top:2.6em;right:3.4em;width:9em;height:9em;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#fff 61%,transparent 62%),conic-gradient(var(--c,var(--blue)) var(--p,100%),var(--line) 0)}
+.slide .ring span{font-size:3.9em;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}.slide .ring.long span{font-size:2.5em}.slide .ring.soon{--c:var(--yellow)}
+.timed .ask-big{margin-right:2.2em}.timed .ask-long{margin-right:3em}
+.slide .asks{flex:1;min-height:0;overflow:hidden;margin:.6em 0 0;padding:0;list-style:none}.slide .asks li{padding:.42em 0 .42em .9em;border-top:1px solid var(--line);position:relative;font-weight:500;line-height:1.2}.slide .asks li:first-child{border-top:0}
+.slide .asks li::before{content:"";position:absolute;left:0;top:.82em;width:.42em;height:.42em;border-radius:50%;background:var(--blue)}.slide .asks .new{animation:fade .5s ease-out}
+.slide.icon{background:none;padding:0}.slide.icon svg{display:block;width:100%;height:100%}.slide.icon.off svg{opacity:.35}
+.edit .hex{width:9em}
