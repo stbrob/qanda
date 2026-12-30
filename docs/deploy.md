@@ -91,7 +91,8 @@ the `proxy_pass` line, in the Advanced tab.
 ## C. A container platform
 
 Any platform that runs a Docker image can work if it meets the needs at the top of this page. None has been tested yet.
-Build the image from the `Dockerfile`, and set:
+Use the ready-made image,
+`ghcr.io/stbrob/qanda:1` (Intel/AMD and ARM), or build your own from the `Dockerfile`. Then set:
 
 | Setting | Value |
 | --- | --- |
